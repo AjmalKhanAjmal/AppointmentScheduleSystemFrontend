@@ -1,0 +1,181 @@
+/* General Setup and Container */
+.register-container {
+    display: flex;
+    /* Occupy the full viewport */
+    min-height: 100vh;
+    width: 100%;
+    /* Centers the content */
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6; /* Light background for the whole page */
+}
+
+/* --- Left Panel (Informational/Branding) --- */
+.left-panel {
+    flex: 1; /* Takes up 1 part of the available space */
+    background-color: #28a745; /* A suitable primary color for a hospital/health app (e.g., green) */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+    height: 100vh; /* Ensure it covers the full height */
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.left-panel h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+.left-panel p {
+    font-size: 1.2em;
+    opacity: 0.9;
+    max-width: 400px;
+    line-height: 1.5;
+}
+
+/* --- Right Panel (Registration Form) --- */
+.right-panel {
+    flex: 1; /* Takes up 1 part of the available space */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white; /* White background for the form area */
+    padding: 40px;
+    height: 100vh;
+}
+
+/* Form Wrapper */
+.middle-register {
+    width: 100%;
+    max-width: 450px; /* Constrain the form width */
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+}
+
+.middle-register h3 {
+    font-size: 2em;
+    margin-bottom: 5px;
+    color: #333;
+    text-align: center;
+}
+
+.middle-register p:first-of-type {
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 25px;
+    font-size: 1.05em;
+}
+
+/* Form Styling */
+.middle-register form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Input Fields and Labels */
+.middle-register label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+    margin-top: 15px;
+}
+
+.middle-register input[type="text"],
+.middle-register input[type="email"],
+.middle-register input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Padding doesn't increase total width */
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.middle-register input:focus {
+    border-color: #28a745;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+/* Error Message (assuming the error variable will render text inside a paragraph or similar tag) */
+.middle-register .error-message {
+    color: red;
+    font-size: 0.9em;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Button */
+.middle-register button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 15px;
+}
+
+.middle-register button[type="submit"]:hover {
+    background-color: #1e7e34;
+}
+
+/* Login Link */
+.middle-register p:last-child {
+    text-align: center;
+    margin-top: 30px;
+    color: #555;
+}
+
+.middle-register a {
+    color: #28a745;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.middle-register a:hover {
+    text-decoration: underline;
+}
+
+/* --- Media Query for Smaller Screens (Mobile View) --- */
+@media (max-width: 768px) {
+    .register-container {
+        flex-direction: column; /* Stack panels vertically on small screens */
+    }
+
+    .left-panel, .right-panel {
+        height: auto;
+        min-height: 40vh; /* Adjust height for stacking */
+        width: 100%;
+    }
+
+    .left-panel {
+        padding: 50px 20px;
+    }
+
+    .right-panel {
+        padding: 20px;
+        min-height: 60vh;
+    }
+
+    .middle-register {
+        max-width: 100%;
+        box-shadow: none; /* Remove shadow when full width */
+        padding: 30px 20px;
+    }
+}
