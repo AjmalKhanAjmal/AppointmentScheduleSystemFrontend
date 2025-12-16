@@ -1,54 +1,86 @@
-import React, { useState, useContext } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import './Login.css';
-import axios from 'axios';
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { useAuth } from "../../context/UseContext";
+import "./Login.css";
 
 const Login = () => {
+  const navigate = useNavigate();
+  const { login } = useAuth(); // ✅ context function
 
-    const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
 
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [error, seterror] = useState("")
+    try {
+      const res = await axios.post(
+        "http://localhost:3006/api/auth/user/login",
+        {
+          email,
+          password,
+        }
+      );
 
+      // ✅ Save token & user in context + localStorage
+      login(res.data.accessToken, res.data.username);
 
+      navigate("/"); // dashboard/home
+    } catch (err) {
+      setError(
+        err.response?.data?.message || "Invalid email or password"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    return (
-        <div className="login-container">
-            <div className="left-panel">
-                <h1>Hospito</h1>
-                <p></p>
-            </div>
+  return (
+    <div className="login-container">
+      <div className="left-panel">
+        <h1>Hospito</h1>
+        <p>Secure hospital appointment system</p>
+      </div>
 
-            <div className="right-panel">
-                <div className="Middle-login">
-                    <h3>Login</h3>
+      <div className="right-panel">
+        <div className="Middle-login">
+          <h3>Login</h3>
 
-                    <label>Email</label>
-                    <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                    />
+          <form onSubmit={handleSubmit}>
+            <label>Email</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
 
-                    <label>Password</label>
-                    <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                    />
-                    {
-                        <p>{error}</p>
-                    }
+            <label>Password</label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
 
-                    <button >Login</button>
+            {error && <p className="error-text">{error}</p>}
 
-                    <p>Don't have an account? <Link to="/register">Register</Link></p>
-                </div>
-            </div>
+            <button type="submit" disabled={loading}>
+              {loading ? "Logging in..." : "Login"}
+            </button>
+          </form>
+
+          <p>
+            Don’t have an account? <Link to="/register">Register</Link>
+          </p>
         </div>
-    );
+      </div>
+    </div>
+  );
 };
-
 export default Login;
